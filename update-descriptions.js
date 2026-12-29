@@ -6,7 +6,7 @@ const read=f=>{try{return fs.readFileSync(path.join(__dirname,f),'utf8')}catch(e
 const load=(f,name)=>{const sb={window:{}};try{vm.runInNewContext(read(f),sb)}catch(e){}return sb.window[name]||{}};
 const MEDIA=load('media.js','MEDIA');
 const LANGS=['en','tl','zh']; // one data folder per language: data/en, data/tl, data/zh
-const IMG=/\.(jpe?g|png|gif|webp)$/i;
+const IMG=/\.(jpe?g|png|gif|webp|avif|bmp|svg|mp4|webm|mov|m4v|avi|mkv|ogv|3gp|mpg|mpeg|flv|ts)$/i;
 const nice=s=>s.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const q=s=>JSON.stringify(s==null?'':s);
 const html=read('index.html');

@@ -38,7 +38,9 @@ window.DESCRIPTIONS = {
 
   // ---------- DANCING  (folder: media/dancing) ----------
   "dancing": {
-    // (no pictures yet)
+    "Dancing example one.mp4": "",
+    "v14044g50000db6g7uvog65v7peva920 (1).mp4": "",
+    "v1c044g50000db353qfog65hrco1h6vg.mp4": "",
   },
 
   // ---------- FAMILY  (folder: media/family) ----------
@@ -198,12 +200,12 @@ window.DESCRIPTIONS = {
 
   // ---------- SKILLS HARD  (folder: media/skills-hard) ----------
   "skills-hard": {
-    // (no pictures yet)
+    "hard skill ate.mp4": "",
   },
 
   // ---------- SKILLS SOFT  (folder: media/skills-soft) ----------
   "skills-soft": {
-    // (no pictures yet)
+    "soft skill ate.mp4": "",
   },
 
   // ---------- TRAVELING  (folder: media/traveling) ----------

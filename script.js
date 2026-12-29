@@ -339,7 +339,7 @@ setEdit(session.admin);
 function personHue(n){let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;return h}
 function personPhoto(id,n){
  const u=ls.get('sh:pphoto:'+id+':'+n);if(u)return u;
- const f=((window.MEDIA||{}).people||[]).find(x=>/\.(jpe?g|png|gif|webp)$/i.test(x)&&x.replace(/\.[^.]+$/,'').toLowerCase()===n.toLowerCase());
+ const f=((window.MEDIA||{}).people||[]).find(x=>/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i.test(x)&&x.replace(/\.[^.]+$/,'').toLowerCase()===n.toLowerCase());
  return f?'media/people/'+encodeURIComponent(f):'';
 }
 function openPerson(o){
@@ -418,7 +418,7 @@ new MutationObserver(()=>document.getElementById('startBtn').classList.toggle('o
 
 // ---- media folders (media/<folder>/ listed in media.js; run update-media.bat after adding files)
 (function(){
- const M=window.MEDIA||{},IMG=/\.(jpe?g|png|gif|webp)$/i,VID=/\.(mp4|webm|mov|m4v)$/i;
+ const M=window.MEDIA||{},IMG=/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i,VID=/\.(mp4|webm|mov|m4v|avi|mkv|ogv|3gp|mpg|mpeg|flv|ts)$/i;
  const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
  const closeLb=()=>lb.classList.remove('show');
  const openLb=u=>{lb.firstChild.src=u;lb.classList.add('show')};
@@ -446,11 +446,19 @@ new MutationObserver(()=>document.getElementById('startBtn').classList.toggle('o
   go(0);
   return host;
  }
- // grid of clickable thumbnails (used by Photos > Favorite Pictures and Memories)
+ // grid of clickable thumbnails (used by Photos > Favorite Pictures and Memories; videos play inline)
  function makeGrid(host,urls,alt){
   host.classList.add('photo-grid','has');
-  host.querySelectorAll('img,.wp-fallback,input[type=file]').forEach(e=>e.remove());
-  urls.forEach(u=>{const i=document.createElement('img');i.className='pgrid-img';i.loading='lazy';i.alt=alt||'';i.src=u;i.addEventListener('click',()=>window._openPic?window._openPic(u,alt,host):openLb(u));host.appendChild(i)});
+  host.querySelectorAll('img,video,.wp-fallback,input[type=file]').forEach(e=>e.remove());
+  urls.forEach(u=>{
+   if(VID.test(decodeURIComponent(u.split('?')[0]))){
+    const wrap=document.createElement('div');wrap.className='pgrid-vid';
+    const v=document.createElement('video');v.className='pgrid-img';v.controls=true;v.preload='metadata';v.src=u;
+    wrap.appendChild(v);host.appendChild(wrap);
+   }else{
+    const i=document.createElement('img');i.className='pgrid-img';i.loading='lazy';i.alt=alt||'';i.src=u;i.addEventListener('click',()=>window._openPic?window._openPic(u,alt,host):openLb(u));host.appendChild(i);
+   }
+  });
   return host;
  }
  window._makeGrid=makeGrid;window._makeSlide=makeSlide;window._memMedia={src,openLb};
@@ -461,9 +469,7 @@ new MutationObserver(()=>document.getElementById('startBtn').classList.toggle('o
   box.append(h,g);
  }
  // folders that show only Highlights (no photo slideshow) — add more folder names here
- const NO_SLIDE=['dancing'];
- // folders that get a Highlights section — add more folder names here
- const HIGHLIGHT_FOLDERS=['dancing'];
+ const NO_SLIDE=[];
  function build(box,folder){
   const files=M[folder]||[],vids=files.filter(n=>VID.test(n)),imgs=files.filter(n=>IMG.test(n));
   if(!files.length){const p=document.createElement('p');p.className='hint admin-only';p.textContent='Put photos and videos in media/'+folder+' then run update-media.bat';box.appendChild(p);return}
@@ -475,18 +481,16 @@ new MutationObserver(()=>document.getElementById('startBtn').classList.toggle('o
     if(existingP)existingP.remove();
     const host=document.createElement('div');
     host.className='photo-grid-host';
-    if(imgs.length)makeGrid(host,imgs.map(n=>src(folder,n)),folder);
+    if(files.length)makeGrid(host,files.map(n=>src(folder,n)),folder);
     box.appendChild(host);
   }else{
     // photos → auto-playing slideshow in the blank .win-photo area
     const host=box.querySelector('.win-photo')||box;
-    if(NO_SLIDE.includes(folder)){if(host!==box)host.style.display='none'}
-    else if(imgs.length)makeSlide(host,imgs.map(n=>src(folder,n)),folder);
+    if(NO_SLIDE.includes(folder)||!imgs.length){if(host!==box)host.style.display='none'}
+    else makeSlide(host,imgs.map(n=>src(folder,n)),folder);
   }
-  // --- Highlights: one featured video + the rest in a grid (image placeholders until videos are added) ---
-  if(!HIGHLIGHT_FOLDERS.includes(folder))return;
-  const real=vids.length>0;
-  const items=real?vids.map(n=>({n,v:true})):imgs.slice(0,5).map(n=>({n,v:false}));
+  // --- Highlights: one featured video + the rest in a grid (every folder shows its videos) ---
+  const items=vids.map(n=>({n,v:true}));
   if(!items.length)return;
   const sec=document.createElement('div');sec.className='highlights';
   const hh=document.createElement('h2');hh.className='about-h';hh.textContent='Highlights';sec.appendChild(hh);
@@ -515,10 +519,10 @@ new MutationObserver(()=>document.getElementById('startBtn').classList.toggle('o
 // ---- Memories: photo slideshow (media/memories, falls back to media/photos)
 (function(){
  const box=document.getElementById('memorySlide');if(!box)return;
- const M=window.MEDIA||{},IMG=/\.(jpe?g|png|gif|webp)$/i;
- let files=(M['memories']||[]).filter(n=>IMG.test(n));
+ const M=window.MEDIA||{},IMG=/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i,VID=/\.(mp4|webm|mov|m4v|avi|mkv|ogv|3gp|mpg|mpeg|flv|ts)$/i;
+ let files=(M['memories']||[]).filter(n=>IMG.test(n)||VID.test(n));
  let usedFolder='memories';
- if(!files.length){files=(M['photos']||[]).filter(n=>IMG.test(n));usedFolder='photos';}
+ if(!files.length){files=(M['photos']||[]).filter(n=>IMG.test(n)||VID.test(n));usedFolder='photos';}
  if(!files.length)return; // nothing to show: leave the section as-is
  const {src}=window._memMedia||{};
  box.classList.remove('memory-slide');
@@ -649,7 +653,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.getElement
 // ---- picture details window: click any category picture -> description opens in its own window
 (function(){
  const win=document.getElementById('picinfo');if(!win)return;
- const img=win.querySelector('.picinfo-img'),vid=win.querySelector('.picinfo-vid'),icon=win.querySelector('.titlebar span'),wtitle=win.querySelector('.window-title'),VIDRE=/\.(mp4|webm|mov|m4v)$/i,title=document.getElementById('picTitle'),cat=document.getElementById('picCat'),desc=document.getElementById('picDesc');
+ const img=win.querySelector('.picinfo-img'),vid=win.querySelector('.picinfo-vid'),icon=win.querySelector('.titlebar span'),wtitle=win.querySelector('.window-title'),VIDRE=/\.(mp4|webm|mov|m4v|avi|mkv|ogv|3gp|mpg|mpeg|flv|ts)$/i,title=document.getElementById('picTitle'),cat=document.getElementById('picCat'),desc=document.getElementById('picDesc');
  let key=null,chg=null,def='';
  const fileDesc=(url,o)=>{try{if(o.file)return fdesc('_special',o.file);const m=url.match(/^media\/([^/]+)\/(.+)$/);return m?fdesc(decodeURIComponent(m[1]),decodeURIComponent(m[2])):''}catch(e){return ''}};
 const chBtn=document.getElementById('picChange');

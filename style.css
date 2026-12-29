@@ -309,7 +309,7 @@ body[data-theme=student] .chip{border-style:dashed}
 .media img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#0004}
 #lightbox{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);cursor:zoom-out}
 #lightbox.show{display:flex}
-#lightbox img{max-width:94vw;max-height:94vh;border-radius:8px}
+#lightbox img,#lightbox video{max-width:94vw;max-height:94vh;object-fit:contain;border-radius:8px}
 
 /* Memories slideshow */
 .memory-slide{position:relative;width:100%;max-width:420px;margin:10px auto 16px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0003;box-shadow:0 8px 24px #0004}
@@ -368,7 +368,7 @@ body[data-theme=student] .work-kind{color:#ffe66d}
 
 /* picture details window */
 #picinfo{width:min(460px,calc(100vw - 30px));height:min(560px,calc(100vh - 100px))}
-.picinfo-img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;box-shadow:0 8px 24px #0004;cursor:zoom-in;margin-bottom:14px;background:#0003}
+.picinfo-img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;box-shadow:0 8px 24px #0004;cursor:zoom-in;margin-bottom:14px;background:#0003}
 .picinfo-desc{min-height:70px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.09);line-height:1.65;white-space:pre-wrap;outline:none;color:#e9edf7}
 .picinfo-desc.ph{color:#ffffff80}
 .picinfo-desc[contenteditable=true]{cursor:text}
@@ -388,7 +388,7 @@ body.is-admin #picChange.no-change{display:none!important}
 .filter-buttons{display:flex;gap:8px;margin:0 0 10px}
 .filter-btn{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.35);color:inherit;padding:5px 14px;border-radius:999px;cursor:pointer;font:inherit}
 .filter-btn.on{background:#ff7eb6;color:#fff;border-color:#ff7eb6}
-.picinfo-vid{display:block;width:100%;max-height:260px;border-radius:12px;box-shadow:0 8px 24px #0004;margin-bottom:14px;background:#000}
+.picinfo-vid{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;box-shadow:0 8px 24px #0004;margin-bottom:14px;background:#000}
 .picinfo-vid[hidden],.picinfo-img[hidden]{display:none}
 
 /* Highlights: one featured video + grid */
@@ -474,3 +474,5 @@ body[data-theme=student] .titlebar{background:rgba(0,0,0,.14)}
 .photo-grid-host{margin:10px 0 16px}
 .pgrid-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;box-shadow:0 4px 14px #0004;cursor:pointer;transition:transform .18s,box-shadow .18s;background:#0003}
 .pgrid-img:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px #0006}
+.pgrid-vid{aspect-ratio:1/1;overflow:hidden;border-radius:12px;box-shadow:0 4px 14px #0004;background:#000}
+.pgrid-vid .pgrid-img{width:100%;height:100%;object-fit:cover;display:block;background:#000}

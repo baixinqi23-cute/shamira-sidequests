@@ -52,6 +52,9 @@ window.CONTENT = {
   // ---------- TRAVELING  (Unwind) ----------
   "un-travel": {
     "Intro": "relax",
+    "": "",
+    "": "",
+    "": "",
     "Favorite place": "kaoshiung kenting",
     "Next trip": "palawan",
     "Best trip memory": "kaoshiung kenting,when we rode a banana boat and we fell into the water",
@@ -60,6 +63,9 @@ window.CONTENT = {
   // ---------- GAMES  (Unwind) ----------
   "un-games": {
     "Intro": "be calm",
+    "": "",
+    "": "",
+    "": "",
     "Favorite game": "mobile legends",
     "Main hero / agent": "nana and rafaela",
     "Rank": "epic IV",
@@ -68,6 +74,9 @@ window.CONTENT = {
   // ---------- MUSEUMS  (Unwind) ----------
   "un-museum": {
     "Intro": "love the art",
+    "": "",
+    "": "",
+    "": "",
     "Favorite museum": "national museum of natural science",
     "Favorite exhibit": "none yet",
     "Want to visit": "national palace museum",
@@ -76,6 +85,9 @@ window.CONTENT = {
   // ---------- BROADWAY  (Unwind) ----------
   "un-broadway": {
     "Intro": "sing your stress away",
+    "": "",
+    "": "",
+    "": "",
     "Favorite musical": "hamilton",
     "Favorite song": "would you fall in love with me by epic the ithica saga",
     "Dream show": "to watch \"maybe happy ending\" by hue park and will aronson in the theater",
@@ -84,6 +96,9 @@ window.CONTENT = {
   // ---------- K-POP  (Unwind) ----------
   "un-kpop": {
     "Intro": "a little escape",
+    "": "Seventeen",
+    "": "",
+    "": "",
     "Favorite group": "Seventeen",
     "Favorite song": "candy by vocal unit",
     "Favorite album": "attaca",
@@ -92,6 +107,9 @@ window.CONTENT = {
   // ---------- OPM  (Unwind) ----------
   "un-opm": {
     "Intro": "embrace",
+    "": "",
+    "": "",
+    "": "",
     "Favorite artist": "ben and ben",
     "Favorite song": "lifetime reimagine",
     "Favorite album": "nine",

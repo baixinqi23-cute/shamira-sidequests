@@ -53,6 +53,9 @@ window.CONTENT = {
   // ---------- TRAVELING  (Unwind) ----------
   "un-travel": {
     "Intro": "放鬆",
+    "": "",
+    "": "",
+    "": "",
     "Favorite place": "高雄墾丁",
     "Next trip": "巴拉望",
     "Best trip memory": "在高雄墾丁，我們玩香蕉船的時候掉進了水裡",
@@ -61,6 +64,9 @@ window.CONTENT = {
   // ---------- GAMES  (Unwind) ----------
   "un-games": {
     "Intro": "保持冷靜",
+    "": "",
+    "": "",
+    "": "",
     "Favorite game": "傳說對決（mobile legends）",
     "Main hero / agent": "nana 和 rafaela",
     "Rank": "史詩 IV",
@@ -69,6 +75,9 @@ window.CONTENT = {
   // ---------- MUSEUMS  (Unwind) ----------
   "un-museum": {
     "Intro": "愛上藝術",
+    "": "",
+    "": "",
+    "": "",
     "Favorite museum": "國立自然科學博物館",
     "Favorite exhibit": "還沒有",
     "Want to visit": "國立故宮博物院",
@@ -77,6 +86,9 @@ window.CONTENT = {
   // ---------- BROADWAY  (Unwind) ----------
   "un-broadway": {
     "Intro": "把壓力唱走",
+    "": "",
+    "": "",
+    "": "",
     "Favorite musical": "《漢密爾頓》",
     "Favorite song": "epic the ithica saga 的〈would you fall in love with me〉",
     "Dream show": "在劇院裡看 hue park 和 will aronson 的《maybe happy ending》",
@@ -85,6 +97,9 @@ window.CONTENT = {
   // ---------- K-POP  (Unwind) ----------
   "un-kpop": {
     "Intro": "小小的心靈 escape",
+    "": "Seventeen",
+    "": "",
+    "": "",
     "Favorite group": "Seventeen",
     "Favorite song": "vocal unit 的〈candy〉",
     "Favorite album": "attaca",
@@ -93,6 +108,9 @@ window.CONTENT = {
   // ---------- OPM  (Unwind) ----------
   "un-opm": {
     "Intro": "擁抱",
+    "": "",
+    "": "",
+    "": "",
     "Favorite artist": "ben and ben",
     "Favorite song": "lifetime reimagine",
     "Favorite album": "nine",
